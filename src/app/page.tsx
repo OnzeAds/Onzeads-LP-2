@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Logo } from "@/components/logo";
 import { QuickLeadForm } from "@/components/quick-lead-form";
 import { SiteFooter } from "@/components/site-footer";
+import { nyckolasPhoto } from "@/content/photo";
 
 export const metadata: Metadata = {
   title: "ONZE | Clientes todos os dias com tráfego pago",
@@ -157,7 +158,7 @@ export default function HomePage() {
         <section className="py-14 md:py-20" aria-labelledby="v2-about">
           <div className="shell grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
             <Image
-              src="/nyckolas.webp"
+              src={nyckolasPhoto}
               alt="Nyckolas Mendes, fundador da ONZE"
               width={720}
               height={1225}
