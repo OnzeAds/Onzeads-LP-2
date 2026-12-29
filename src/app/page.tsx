@@ -4,6 +4,8 @@ import { Logo } from "@/components/logo";
 import { QuickLeadForm } from "@/components/quick-lead-form";
 import { SiteFooter } from "@/components/site-footer";
 import { nyckolasPhoto } from "@/content/photo";
+import { CountUp, Reveal, ScrollProgress } from "@/components/motion";
+import { ServicesTabs } from "@/components/services-tabs";
 
 export const metadata: Metadata = {
   title: "ONZE | Clientes todos os dias com tráfego pago",
@@ -15,25 +17,11 @@ export const metadata: Metadata = {
 // Estrutura: promessa + formulário, prova em números, o que fazemos,
 // como funciona, quem faz e CTA final.
 const numbers = [
-  { value: "R$ 100 mil+", label: "de investimento gerenciado" },
-  { value: "100+", label: "campanhas ativas" },
-  { value: "2 anos", label: "de experiência em tráfego pago" },
+  { end: 100, prefix: "R$ ", suffix: " mil+", label: "de investimento gerenciado" },
+  { end: 100, prefix: "", suffix: "+", label: "campanhas ativas" },
+  { end: 2, prefix: "", suffix: " anos", label: "de experiência em tráfego pago" },
 ];
 
-const services = [
-  {
-    title: "Meta Ads e Google Ads",
-    text: "Anúncios para quem já procura o que você vende.",
-  },
-  {
-    title: "Automação de atendimento",
-    text: "Lead chegou, a conversa começa na hora. Sem perder cliente por demora.",
-  },
-  {
-    title: "Acompanhamento de verdade",
-    text: "Relatório claro e reunião de alinhamento. Você sabe onde cada real foi.",
-  },
-];
 
 const steps = [
   { title: "Diagnóstico", text: "Você se cadastra e eu analiso seu cenário." },
@@ -45,6 +33,7 @@ export default function HomePage() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/85 backdrop-blur-xl">
+        <ScrollProgress />
         <div className="shell flex h-16 items-center justify-between gap-6">
           <a href="#topo" aria-label="ONZE — ir para o início">
             <Logo markClassName="h-7" />
@@ -67,22 +56,22 @@ export default function HomePage() {
           />
           <div className="shell relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
             <div>
-              <p className="eyebrow">ONZE · Tráfego pago</p>
-              <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-fg">
+              <p className="eyebrow anim-rise">ONZE · Tráfego pago</p>
+              <h1 style={{ animationDelay: "90ms" }} className="anim-rise mt-4 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-fg">
                 Clientes todos os dias.
                 <span className="block bg-gradient-to-b from-fg/95 via-brand-light/90 to-muted bg-clip-text text-transparent">
                   Sem depender de indicação.
                 </span>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+              <p style={{ animationDelay: "180ms" }} className="anim-rise mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
                 Anúncios no Meta e no Google + automação de atendimento para
                 sua empresa captar cliente com previsibilidade.
               </p>
-              <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
+              <ul style={{ animationDelay: "270ms" }} className="anim-rise mt-7 flex flex-wrap gap-x-8 gap-y-4">
                 {numbers.map((item) => (
                   <li key={item.label}>
                     <span className="block font-display text-2xl font-semibold text-fg">
-                      {item.value}
+                      <CountUp end={item.end} prefix={item.prefix} suffix={item.suffix} />
                     </span>
                     <span className="mt-0.5 block max-w-[10rem] text-[0.8125rem] text-muted">
                       {item.label}
@@ -91,7 +80,7 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-            <div id="cadastro" className="scroll-mt-28">
+            <div id="cadastro" style={{ animationDelay: "200ms" }} className="anim-rise scroll-mt-28">
               <QuickLeadForm />
             </div>
           </div>
@@ -100,45 +89,36 @@ export default function HomePage() {
         {/* O que fazemos */}
         <section className="py-14 md:py-20" aria-labelledby="v2-services">
           <div className="shell">
+            <Reveal>
             <h2
               id="v2-services"
               className="font-display text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg"
             >
               O que a ONZE faz por você
             </h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {services.map((service) => (
-                <article
-                  key={service.title}
-                  className="rounded-2xl border border-line bg-surface/45 p-6"
-                >
-                  <h3 className="font-display text-lg font-semibold text-fg">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-                    {service.text}
-                  </p>
-                </article>
-              ))}
-            </div>
+            </Reveal>
+            <Reveal delay={120} className="mt-8">
+              <ServicesTabs />
+            </Reveal>
           </div>
         </section>
 
         {/* Como funciona */}
         <section className="py-14 md:py-20" aria-labelledby="v2-steps">
           <div className="shell">
+            <Reveal>
             <h2
               id="v2-steps"
               className="font-display text-[clamp(1.7rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] text-fg"
             >
               Como funciona
             </h2>
+            </Reveal>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
               {steps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="rounded-2xl border border-line bg-surface/45 p-6"
-                >
+                <Reveal key={step.title} delay={index * 160}>
+                <li className="card-hover relative h-full overflow-hidden rounded-2xl border border-line bg-surface/45 p-6">
+                  <span aria-hidden="true" className="step-line" />
                   <span className="font-display text-sm font-semibold text-brand-light">
                     0{index + 1}
                   </span>
@@ -149,6 +129,7 @@ export default function HomePage() {
                     {step.text}
                   </p>
                 </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -157,6 +138,7 @@ export default function HomePage() {
         {/* Quem faz */}
         <section className="py-14 md:py-20" aria-labelledby="v2-about">
           <div className="shell grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+            <Reveal>
             <Image
               src={nyckolasPhoto}
               alt="Nyckolas Mendes, fundador da ONZE"
@@ -164,6 +146,8 @@ export default function HomePage() {
               height={1225}
               className="aspect-[4/5] w-full max-w-sm rounded-[1.75rem] border border-line-strong/70 object-cover object-[50%_40%]"
             />
+            </Reveal>
+            <Reveal delay={140}>
             <div>
               <p className="eyebrow">Quem faz</p>
               <h2
@@ -179,11 +163,12 @@ export default function HomePage() {
               </p>
               <a
                 href="#cadastro"
-                className="mt-7 inline-flex h-12 items-center rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-[0_18px_44px_-14px_rgba(124,58,237,0.85)] transition-[background-color,transform] hover:bg-brand-strong active:scale-[0.98]"
+                className="cta-shine mt-7 inline-flex h-12 items-center rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-[0_18px_44px_-14px_rgba(124,58,237,0.85)] transition-[background-color,transform] hover:bg-brand-strong active:scale-[0.98]"
               >
                 Quero meu diagnóstico gratuito
               </a>
             </div>
+            </Reveal>
           </div>
         </section>
       </main>
